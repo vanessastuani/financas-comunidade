@@ -1,0 +1,16 @@
+{
+  "name": "financas-comunidade",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gestão financeira local para pequenos negócios",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

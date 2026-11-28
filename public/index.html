@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Finanças Comunidade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <aside>
+        <div class="brand">FC <span>Finanças<br>Comunidade</span></div>
+        <nav><button data-page="dashboard">Visão geral</button><button data-page="sales">Vendas</button><button
+                data-page="expenses">Despesas</button><button data-page="accounts">Contas e histórico</button><button
+                data-page="credits">Créditos pré-pagos</button></nav><small>Ferramenta comunitária gratuita<br>Uso local
+            • Dados privados</small>
+    </aside>
+    <main>
+        <header>
+            <div>
+                <p class="eyebrow">GESTÃO FINANCEIRA</p>
+                <h1 id="heading">Visão geral</h1>
+            </div><span id="mode">Ambiente local</span>
+        </header>
+        <div id="message" role="status" aria-live="polite"></div>
+        <section id="dashboard" class="page">
+            <div class="filters"><label>Período <input type="month" id="month"></label><button id="allMonths"
+                    class="secondary">Todo o histórico</button></div>
+            <div id="cards" class="cards"></div>
+            <div class="panel">
+                <h2>Entradas e saídas realizadas</h2>
+                <div id="chart"></div>
+            </div>
+            <div class="panel">
+                <h2>Próximos compromissos e recebimentos</h2>
+                <div id="upcoming"></div>
+            </div>
+        </section>
+        <section id="sales" class="page" hidden>
+            <div class="panel">
+                <h2>Registrar venda</h2>
+                <form data-action="sale"><label>Descrição<input name="description" required
+                            maxlength="200"></label><label>Valor total (R$)<input name="amount" type="number" min="0.01"
+                            step="0.01" required></label><label>Data da venda<input name="day" type="date"
+                            required></label><label>Pagamento do valor restante<select name="mode">
+                            <option value="cash">À vista</option>
+                            <option value="later">A prazo</option>
+                            <option value="installments">Parcelado</option>
+                        </select></label><label>Primeiro vencimento<input name="due"
+                            type="date"></label><label>Parcelas<input name="installments" type="number" min="1" max="36"
+                            value="2"></label><label>Parceiro (opcional)<select name="partner"
+                            class="partnerSelect"></select></label><label>Crédito utilizado (opcional)<input
+                            name="credit" type="number" min="0" step="0.01"></label><button>Registrar venda</button>
+                </form>
+            </div>
+            <div class="panel">
+                <h2>Histórico de vendas</h2><input id="salesFilter" placeholder="Buscar descrição">
+                <div id="salesTable"></div>
+            </div>
+        </section>
+        <section id="expenses" class="page" hidden>
+            <div class="panel">
+                <h2>Registrar despesa ou conta a pagar</h2>
+                <form data-action="expense"><label>Descrição / fornecedor<input name="description" required
+                            maxlength="200"></label><label>Valor (R$)<input name="amount" type="number" min="0.01"
+                            step="0.01" required></label><label>Vencimento<input name="due" type="date"
+                            required></label><label>Data de pagamento (deixe em branco se pendente)<input name="paid"
+                            type="date"></label><button>Registrar despesa</button></form>
+            </div>
+            <div class="panel">
+                <h2>Despesas e estornos</h2>
+                <div id="expensesTable"></div>
+            </div>
+        </section>
+        <section id="accounts" class="page" hidden>
+            <div class="panel">
+                <h2>Movimentações e contas</h2>
+                <div class="filters"><input id="entryFilter" placeholder="Buscar descrição"><select id="kindFilter">
+                        <option value="">Todas as movimentações</option>
+                        <option value="in">Entradas</option>
+                        <option value="out">Saídas</option>
+                    </select><select id="statusFilter">
+                        <option value="">Todos os estados</option>
+                        <option value="pending">Pendentes</option>
+                        <option value="paid">Liquidadas</option>
+                    </select></div>
+                <div id="entriesTable"></div>
+            </div>
+        </section>
+        <section id="credits" class="page" hidden>
+            <div class="panel">
+                <h2>Cadastro de parceiros</h2>
+                <form data-action="partner"><label>Nome do parceiro ou empresa<input name="name" required
+                            maxlength="200"></label><button>Cadastrar</button></form>
+                <div id="partnersTable"></div>
+            </div>
+            <div class="panel">
+                <h2>Recarga de créditos</h2>
+                <form data-action="topup"><label>Parceiro<select name="partner" class="partnerSelect"
+                            required></select></label><label>Valor (R$)<input name="amount" type="number" min="0.01"
+                            step="0.01" required></label><label>Data<input name="day" type="date"
+                            required></label><button>Registrar recarga</button></form>
+            </div>
+            <div class="panel">
+                <h2>Histórico de créditos</h2>
+                <div id="creditTable"></div>
+            </div>
+        </section>
+        <footer>Finanças Comunidade • Projeto acadêmico de apoio ao empreendedorismo. Não substitui orientação contábil.
+        </footer>
+    </main>
+    <script src="app.js"></script>
+</body>
+
+</html>
